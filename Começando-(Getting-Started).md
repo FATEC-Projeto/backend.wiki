@@ -1,5 +1,3 @@
-# Começando (Getting Started)
-
 Este guia contém todas as instruções necessárias para configurar e executar o ambiente de desenvolvimento do backend do **Workflow Fatec** em sua máquina local.
 
 ## 1. Pré-requisitos
