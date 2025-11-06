@@ -20,3 +20,13 @@ Siga os passos abaixo para configurar o projeto:
 ```bash
 git clone https://github.com/FATEC-Projeto/backend.git
 cd backend
+
+
+**b. Instale as dependências do projeto:
+Use o gerenciador de pacotes de sua preferência.
+
+# Usando NPM
+npm install
+
+# Ou usando Yarn
+yarn install
