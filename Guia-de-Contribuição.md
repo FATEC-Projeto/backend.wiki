@@ -1,10 +1,3 @@
-Essencial para garantir que todos os desenvolvedores sigam o mesmo padrão, facilitando a revisão de código e a manutenção do projeto.
-
-**Crie uma nova página chamada `Guia de Contribuição` e cole o código abaixo:**
-
-```markdown
-# Guia de Contribuição
-
 Obrigado pelo seu interesse em contribuir com o backend do **Workflow Fatec**! Para garantir a qualidade e a consistência do código, pedimos que você siga as diretrizes abaixo.
 
 ## Fluxo de Trabalho (Git Flow)
