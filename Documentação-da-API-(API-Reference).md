@@ -1,5 +1,3 @@
-# Documentação da API (API Reference)
-
 A documentação completa e interativa da nossa API é gerada automaticamente através do Swagger e pode ser acessada no endpoint `/docs` quando o servidor está em execução.
 
 **URL da Documentação Swagger:** [http://localhost:3333/docs](http://localhost:3333/docs )
