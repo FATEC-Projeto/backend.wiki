@@ -117,20 +117,28 @@ Se você preferir rodar o projeto diretamente em sua máquina (sem Docker), siga
     ```
     O servidor será iniciado e reiniciará automaticamente a cada alteração de código.
 
-## 4. Desafios e Ideias para o Hackathon
+## 4. Desafios e Ideias para o Hackathon (Foco em Inovação)
 
-Aqui estão algumas sugestões de como você pode interagir e melhorar o projeto:
+Aqui estão sugestões de desafios que exigem a criação de novas funcionalidades e arquiteturas, ideais para um Hackathon:
 
-### 4.1. Desafios de Backend
+### 4.1. Desafios de Backend e Inteligência Artificial
 
-*   **Implementar Notificações em Tempo Real:** Use o WebSocket (já configurado no projeto) para enviar notificações em tempo real para os usuários quando um ticket for atualizado ou uma nova mensagem for postada.
-*   **Adicionar um Sistema de Anexos:** Implementar a funcionalidade de upload de arquivos (anexos) nas mensagens dos tickets, utilizando um serviço de armazenamento (como S3 ou armazenamento local).
-*   **Melhorar a Busca:** Implementar uma busca mais avançada nos tickets, permitindo filtros por data, status, setor e conteúdo da mensagem.
+*   **Integração com LLM para Classificação Automática:** Implementar um serviço que utilize um Large Language Model (LLM) para analisar o texto de novos tickets e automaticamente sugerir ou aplicar:
+    *   **Categoria/Tópico** do problema.
+    *   **Prioridade** (Baixa, Média, Alta, Crítica).
+    *   **Setor de Destino** mais apropriado.
+*   **Sistema de SLA (Service Level Agreement):** Criar a lógica de negócio para monitorar o tempo de vida dos tickets. Isso inclui:
+    *   Definir regras de SLA (ex: "Tickets de Prioridade Crítica devem ser respondidos em 1 hora").
+    *   Implementar um sistema de **alerta** (via WebSocket ou log) para tickets que estão próximos de violar o SLA.
+*   **API de Exportação de Dados e Relatórios:** Desenvolver um novo endpoint que permita a exportação de grandes volumes de dados de tickets, aplicando filtros complexos (por período, setor, status) e gerando um arquivo para download (ex: CSV ou PDF).
 
-### 4.2. Desafios de Infraestrutura/DevOps
+### 4.2. Desafios de Infraestrutura e DevOps
 
-*   **Configurar CI/CD:** Criar um pipeline de Integração Contínua/Entrega Contínua (CI/CD) para automatizar testes e deploy.
-*   **Monitoramento:** Integrar ferramentas de monitoramento e logs (como Prometheus/Grafana ou ELK Stack) para acompanhar a saúde da API.
+*   **Configurar CI/CD Completo:** Criar um pipeline de Integração Contínua/Entrega Contínua (CI/CD) que inclua:
+    *   Execução de testes unitários e de integração (`pnpm run test`).
+    *   Análise de qualidade de código (Linting).
+    *   Build da imagem Docker e deploy automatizado (simulado ou real).
+*   **Monitoramento e Observabilidade:** Integrar ferramentas de monitoramento e logs (como Prometheus/Grafana, Sentry ou ELK Stack) para acompanhar a saúde da API em tempo real, coletando métricas de performance e erros.
 
 ## 5. Estrutura de Arquivos Chave
 
