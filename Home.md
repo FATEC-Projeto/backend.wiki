@@ -1,8 +1,10 @@
-# Wiki do Projeto: Workflow Fatec Backend
+# 🧠 Wiki do Projeto: Workflow Fatec Backend
 
 Este documento serve como um guia didático para os participantes do Hackathon que desejam interagir, modificar e expandir o **Workflow Fatec Backend**.
 
 O objetivo principal é fornecer um ambiente de desenvolvimento funcional em minutos, permitindo que você se concentre na **inovação** e na **codificação**, e não na configuração.
+
+---
 
 ## 1. Visão Geral do Projeto
 
@@ -11,152 +13,235 @@ O **Workflow Fatec Backend** é uma API robusta e de alto desempenho construída
 ### 1.1. Tecnologias Principais
 
 | Tecnologia | Função | Por que foi escolhida? |
-| :--- | :--- | :--- |
-| **Fastify** | Framework Web (Node.js) | Conhecido por sua alta performance e baixo overhead, ideal para APIs rápidas. |
-| **Prisma** | ORM (Object-Relational Mapper) | Facilita a interação com o banco de dados de forma segura e tipada (TypeScript). |
-| **TypeScript** | Linguagem de Programação | Adiciona tipagem estática, tornando o código mais robusto e fácil de manter. |
-| **JWT** | Autenticação (JSON Web Tokens) | Padrão seguro e sem estado para gerenciar sessões de usuário. |
-| **Docker/Docker Compose** | Contêineres | Garante que o ambiente de desenvolvimento seja idêntico para todos, eliminando problemas de "funciona na minha máquina". |
+|-------------|--------|------------------------|
+| **Fastify** | Framework Web (Node.js) | Alta performance e baixo overhead. |
+| **Prisma** | ORM (Object-Relational Mapper) | Facilita o acesso seguro e tipado ao banco de dados. |
+| **TypeScript** | Linguagem tipada | Torna o código mais robusto e fácil de manter. |
+| **JWT** | Autenticação | Padrão seguro e sem estado para gerenciar sessões. |
+| **Docker/Docker Compose** | Contêineres | Garante ambiente idêntico para todos os desenvolvedores. |
 
 ### 1.2. Estrutura de Módulos (Core)
 
-A lógica de negócio está organizada em módulos dentro de `src/core/`. Cada módulo representa uma entidade ou funcionalidade principal do sistema:
+Os módulos principais estão em `src/core/`:
 
-*   `auth`: Lógica de autenticação, login e geração de tokens.
-*   `users`: Gerenciamento de usuários.
-*   `papeis` (Roles): Definição de papéis e permissões.
-*   `setores` (Sectors): Gerenciamento de setores/departamentos.
-*   `tickets`: Criação, visualização e gerenciamento de tickets.
-*   `ticket-messages`: Mensagens e interações dentro de um ticket.
-
-## 2. Configuração Rápida para o Hackathon (Recomendado)
-
-A maneira mais rápida e garantida de rodar o projeto é usando **Docker Compose**.
-
-### 2.1. Pré-requisitos
-
-Você precisará ter instalado em sua máquina:
-
-1.  **Docker**
-2.  **Docker Compose** (geralmente já vem com o Docker Desktop)
-
-### 2.2. Inicialização do Ambiente
-
-1.  **Clone o Repositório** (ou use a pasta do projeto):
-    ```bash
-    git clone [URL_DO_SEU_REPOSITORIO]
-    cd workflow-fatec-backend
-    ```
-
-2.  **Inicie o Banco de Dados e a API:**
-    O arquivo `docker-compose.yml` irá subir o banco de dados (PostgreSQL) e a API backend.
-    ```bash
-    docker compose up -d
-    ```
-
-3.  **Aguarde a Inicialização:**
-    Pode levar alguns segundos para o banco de dados e a API subirem. Você pode verificar os logs:
-    ```bash
-    docker compose logs -f backend
-    ```
-    Procure por uma mensagem indicando que o servidor Fastify está rodando.
-
-4.  **Executar Migrações e Seed (Dados Iniciais):**
-    É crucial aplicar o schema do banco de dados e popular com dados iniciais para testes.
-    ```bash
-    docker compose exec backend pnpm run prisma:push
-    docker compose exec backend pnpm run seed
-    ```
-
-### 2.3. Acesso à Documentação da API (Swagger)
-
-A API estará acessível em `http://localhost:3000`.
-
-A documentação interativa (Swagger UI) estará disponível em:
-`http://localhost:3000/docs`
-
-Use esta interface para testar os endpoints e entender como a API funciona.
-
-## 3. Configuração Manual (Para Desenvolvedores Avançados)
-
-Se você preferir rodar o projeto diretamente em sua máquina (sem Docker), siga estes passos.
-
-### 3.1. Pré-requisitos
-
-1.  **Node.js** (versão 20+)
-2.  **pnpm** (Gerenciador de pacotes: `npm install -g pnpm`)
-3.  **Banco de Dados PostgreSQL** (ou outro suportado pelo Prisma) rodando localmente.
-
-### 3.2. Passos de Configuração
-
-1.  **Instalar Dependências:**
-    ```bash
-    pnpm install
-    ```
-
-2.  **Configurar Variáveis de Ambiente:**
-    Crie um arquivo `.env` na raiz do projeto. Você **DEVE** configurar a variável `DATABASE_URL` para apontar para o seu banco de dados local.
-
-    Exemplo de `.env`:
-    ```
-    # Exemplo para PostgreSQL local
-    DATABASE_URL="postgresql://user:password@localhost:5432/workflow_db"
-    PORT=3000
-    # Outras variáveis de ambiente necessárias (JWT_SECRET, etc.)
-    ```
-
-3.  **Preparar o Banco de Dados:**
-    ```bash
-    pnpm run prisma:push # Aplica o schema
-    pnpm run seed       # Popula com dados iniciais
-    ```
-
-4.  **Rodar em Modo Desenvolvimento:**
-    ```bash
-    pnpm run dev
-    ```
-    O servidor será iniciado e reiniciará automaticamente a cada alteração de código.
-
-## 4. Desafios e Ideias para o Hackathon (Foco em Inovação)
-
-Aqui estão sugestões de desafios que exigem a criação de novas funcionalidades e arquiteturas, ideais para um Hackathon:
-
-### 4.1. Desafios de Backend e Inteligência Artificial
-
-*   **Integração com LLM para Classificação Automática:** Implementar um serviço que utilize um Large Language Model (LLM) para analisar o texto de novos tickets e automaticamente sugerir ou aplicar:
-    *   **Categoria/Tópico** do problema.
-    *   **Prioridade** (Baixa, Média, Alta, Crítica).
-    *   **Setor de Destino** mais apropriado.
-*   **Sistema de SLA (Service Level Agreement):** Criar a lógica de negócio para monitorar o tempo de vida dos tickets. Isso inclui:
-    *   Definir regras de SLA (ex: "Tickets de Prioridade Crítica devem ser respondidos em 1 hora").
-    *   Implementar um sistema de **alerta** (via WebSocket ou log) para tickets que estão próximos de violar o SLA.
-*   **API de Exportação de Dados e Relatórios:** Desenvolver um novo endpoint que permita a exportação de grandes volumes de dados de tickets, aplicando filtros complexos (por período, setor, status) e gerando um arquivo para download (ex: CSV ou PDF).
-
-### 4.2. Desafios de Infraestrutura e DevOps
-
-*   **Configurar CI/CD Completo:** Criar um pipeline de Integração Contínua/Entrega Contínua (CI/CD) que inclua:
-    *   Execução de testes unitários e de integração (`pnpm run test`).
-    *   Análise de qualidade de código (Linting).
-    *   Build da imagem Docker e deploy automatizado (simulado ou real).
-*   **Monitoramento e Observabilidade:** Integrar ferramentas de monitoramento e logs (como Prometheus/Grafana, Sentry ou ELK Stack) para acompanhar a saúde da API em tempo real, coletando métricas de performance e erros.
-
-## 5. Estrutura de Arquivos Chave
-
-Para quem for mergulhar no código, aqui estão os arquivos mais importantes:
-
-| Arquivo/Diretório | Descrição |
-| :--- | :--- |
-| `src/server.ts` | Ponto de entrada da aplicação. Onde o Fastify é inicializado e os plugins/rotas são registrados. |
-| `prisma/schema.prisma` | Onde o schema do banco de dados é definido (tabelas, campos, relações). **Ponto de partida para entender os dados.** |
-| `prisma/seed.js` | Script para popular o banco de dados com dados iniciais (usuários, papéis, setores). |
-| `src/core/*/` | Contém a lógica de negócio (Controllers, Services, Routes, Types) para cada módulo. |
-| `src/lib/prisma.ts` | Instância do cliente Prisma, usada para interagir com o banco de dados. |
-| `src/middlewares/` | Middlewares de autenticação e autorização (e.g., `requireAuth.ts`, `requireRole.ts`). |
-| `src/plugins/` | Plugins do Fastify (e.g., `cors.ts`, `swagger.ts`). |
-| `package.json` | Lista de dependências e scripts de execução (`dev`, `build`, `test`, `prisma:*`). |
+- `auth`: Lógica de autenticação e geração de tokens.  
+- `users`: Gerenciamento de usuários.  
+- `papeis` (Roles): Controle de papéis e permissões.  
+- `setores`: Gerenciamento de setores/departamentos.  
+- `tickets`: Criação e gerenciamento de tickets.  
+- `ticket-messages`: Mensagens e interações dentro de um ticket.  
 
 ---
 
-**Dica Final:** Comece pelo `prisma/schema.prisma` para entender o modelo de dados, e depois vá para `src/core/tickets/tickets.routes.ts` para ver como as rotas são definidas.
+## 2. Configuração Rápida para o Hackathon
 
-**Boa sorte e bom Hackathon!**
+A forma mais rápida de rodar o projeto é com **Docker Compose**.
+
+### 2.1. Pré-requisitos
+
+- **Docker**  
+- **Docker Compose** (geralmente incluso no Docker Desktop)
+
+### 2.2. Inicialização do Ambiente
+
+1. Clone o repositório:  
+   ```bash
+   git clone [URL_DO_SEU_REPOSITORIO]
+   cd workflow-fatec-backend
+   ```
+
+2. Inicie os contêineres (banco + backend):  
+   ```bash
+   docker compose up -d
+   ```
+
+3. Verifique os logs:  
+   ```bash
+   docker compose logs -f backend
+   ```
+
+4. Aplique migrações e seed:  
+   ```bash
+   docker compose exec backend pnpm run prisma:push
+   docker compose exec backend pnpm run seed
+   ```
+
+Acesse a API em `http://localhost:3000` e a documentação Swagger em `http://localhost:3000/docs`.
+
+---
+
+## 3. Configuração Manual
+
+Para quem preferir rodar sem Docker:
+
+### 3.1. Pré-requisitos
+
+- Node.js 20+  
+- pnpm  
+- PostgreSQL rodando localmente  
+
+### 3.2. Passos
+
+1. Instalar dependências:  
+   ```bash
+   pnpm install
+   ```
+
+2. Criar arquivo `.env`:  
+   ```bash
+   DATABASE_URL="postgresql://user:password@localhost:5432/workflow_db"
+   PORT=3000
+   JWT_SECRET="seusegredoaqui"
+   ```
+
+3. Rodar migrações e seed:  
+   ```bash
+   pnpm run prisma:push
+   pnpm run seed
+   ```
+
+4. Executar o servidor:  
+   ```bash
+   pnpm run dev
+   ```
+
+---
+
+## 4. Desafios e Ideias para o Hackathon
+
+### 4.1. Inteligência Artificial e Automação
+
+- **Classificação Automática de Tickets com LLMs**  
+  Usa IA para sugerir setor, prioridade e categoria.  
+
+- **Sistema de SLA Inteligente**  
+  Monitora prazos, envia alertas e escalona tickets automaticamente.  
+
+- **API de Relatórios Avançados**  
+  Permite exportar dados filtrados (por setor, status, data) em CSV ou PDF.  
+
+### 4.2. DevOps e Observabilidade
+
+- **Pipeline CI/CD Completo**  
+  Testes, lint, build e deploy automatizado.  
+
+- **Monitoramento em Tempo Real**  
+  Com Prometheus/Grafana, Sentry ou ELK Stack.  
+
+---
+
+## 5. Estrutura de Arquivos Chave
+
+| Caminho | Descrição |
+|----------|------------|
+| `src/server.ts` | Ponto de entrada da aplicação. |
+| `prisma/schema.prisma` | Modelo do banco de dados. |
+| `prisma/seed.js` | Script para dados iniciais. |
+| `src/core/*/` | Lógica de negócio por módulo. |
+| `src/lib/prisma.ts` | Cliente Prisma. |
+| `src/middlewares/` | Autenticação e autorização. |
+| `src/plugins/` | Plugins Fastify (CORS, Swagger). |
+| `package.json` | Scripts e dependências. |
+
+---
+
+## 6. 🚀 Ideias Avançadas para o Backend
+
+### 6.1. IA e Machine Learning
+
+#### Sistema de Classificação Multi-Modal
+- Integração com OpenAI/Claude API (texto)
+- OCR com Tesseract (imagens)
+- Similaridade com embeddings
+- Score de confiança para cada sugestão
+
+#### Motor de Respostas Automáticas Contextual
+- RAG (Retrieval-Augmented Generation)
+- Templates dinâmicos
+- Sistema de aprovação dupla
+
+#### Predição de Carga e Alocação Inteligente
+- Previsão de volume de tickets
+- Detecção de padrões sazonais
+- Sugestão de alocação de equipe
+
+### 6.2. Arquitetura de Microsserviços
+
+#### Event-Driven com Message Queue (Kafka/RabbitMQ)
+- Publicação de eventos como `ticket.created`, `sla.warning`  
+- Processamento assíncrono de emails, métricas e notificações  
+
+#### CQRS (Command Query Responsibility Segregation)
+- Separação de leitura/escrita  
+- Cache Redis e views materializadas  
+
+### 6.3. Performance e Escalabilidade
+
+#### Multi-Layer Cache
+- Cache em memória + Redis + CDN  
+- Invalidação adaptativa  
+
+#### Database Sharding e Read Replicas
+- Balanceamento automático entre réplicas  
+- Sharding por setor  
+
+### 6.4. Segurança Avançada
+
+#### Auditoria com Blockchain
+- Logs imutáveis encadeados por hash  
+- Verificação de integridade de histórico  
+
+#### Rate Limiting Adaptativo com ML
+- Detecta padrões anômalos  
+- Bloqueio dinâmico de endpoints suspeitos  
+
+### 6.5. Analytics e BI
+
+#### ETL Pipeline para Data Warehouse
+- Extração de dados (tickets, usuários, logs)
+- Agregação e carga incremental
+
+#### Real-time Analytics com Stream Processing
+- Kafka + ClickHouse para análises em tempo real
+- Alertas de SLA e desempenho
+
+### 6.6. DevOps e Infraestrutura
+
+#### Health Checks Avançados
+- Verificação de banco, Redis, fila e APIs externas  
+- Modo degradado automático  
+
+#### Blue-Green Deployment com Feature Flags
+- Rollouts graduais e rollback instantâneo
+
+### 6.7. Funcionalidades Acadêmicas (Fatec)
+
+#### Integração com Sistema SIGA
+- Sincronização de alunos e cursos  
+- Validação automática de matrícula  
+
+#### Contexto Acadêmico em Tickets
+- Enriquecimento de dados do aluno  
+- Geração de insights sobre demandas por curso/semestre  
+
+---
+
+## 7. 📊 Métricas de Sucesso
+
+- **Performance:** < 100ms (P95)  
+- **Escalabilidade:** 1000+ requisições/segundo  
+- **Confiabilidade:** 99.9% uptime  
+- **Segurança:** Zero vulnerabilidades críticas  
+- **Inovação:** Features únicas com impacto real  
+
+---
+
+## 8. 🎯 Próximos Passos
+
+1. Escolha 2–3 features avançadas complementares.  
+2. Crie um **POC funcional**.  
+3. Documente arquitetura e impacto.  
+4. Prepare uma **demo interativa**.  
+5. Apresente métricas e resultados.
+
+**Boa sorte e bom Hackathon! 💻🔥**
